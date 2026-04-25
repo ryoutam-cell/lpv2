@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surulim | 夜の接客業で輝くあなたへ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: #333;
+            background-color: #050505;
+        }
+        .font-serif {
+            font-family: 'Shippori+Mincho', serif;
+        }
+        .bg-brand-red {
+            background-color: #800000;
+        }
+        .text-brand-red {
+            color: #800000;
+        }
+        .bg-brand-gold {
+            background-color: #B8860B;
+        }
+        .text-brand-gold {
+            color: #B8860B;
+        }
+        
+        /* ヒーロー正面画像用 */
+        #hero-model-image {
+            transition: transform 1.5s ease-out, opacity 1s ease-in;
+            filter: drop-shadow(0 0 30px rgba(184, 134, 11, 0.4));
+        }
+        
+        .loading-shimmer {
+            background: linear-gradient(90deg, #1a1a1a 25%, #333 50%, #1a1a1a 75%);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+
+        @keyframes shimmer {
+            from { background-position: 200% 0; }
+            to { background-position: -200% 0; }
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(184, 134, 11, 0.2);
+            transition: all 0.4s ease;
+        }
+        .benefit-card:hover {
+            border-color: rgba(184, 134, 11, 0.6);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-5px);
+        }
+
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(184, 134, 11, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="text-gray-100 overflow-x-hidden">
+
+    <!-- Hero Section (First View) -->
+    <header class="relative min-h-screen flex items-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0 opacity-30">
+            <div class="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-brand-gold/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-red/10 rounded-full blur-[100px]"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="inline-block px-4 py-1 border border-brand-gold text-brand-gold text-[10px] font-bold tracking-[0.4em] mb-6 bg-black/40">
+                    PREMIUM MEDICAL ARTISTRY
+                </div>
+                <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-8">
+                    誰よりも輝きたい<br>
+                    <span class="text-gold-gradient">夜の接客業</span>の<br>
+                    あなたへ
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 font-light italic mb-10 border-l-4 border-brand-gold pl-6">
+                    「即効で魅せる。そして、戻さない。」
+                </p>
+                <div class="flex gap-4">
+                    <a href="#booking" class="bg-brand-red text-white py-4 px-8 rounded-full font-bold shadow-lg hover:brightness-110 transition-all">予約する</a>
+                    <a href="#points" class="border border-brand-gold text-brand-gold py-4 px-8 rounded-full font-bold hover:bg-brand-gold hover:text-black transition-all">詳細はこちら</a>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 relative flex justify-center items-center">
+                <div id="hero-image-wrapper" class="relative w-full max-w-[500px] aspect-[3/4] rounded-3xl overflow-hidden loading-shimmer">
+                    <img id="hero-model-image" src="" alt="夜のお仕事で輝く女性" class="w-full h-full object-cover opacity-0">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 悩みセクション (Heroの次) -->
+    <section class="py-24 bg-gray-950 border-y border-white/5 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-8 italic">
+                        こんな悩み、<br class="hidden md:block">抱えていませんか？
+                    </h2>
+                </div>
+                <div class="w-full md:w-1/2 glass-dark p-10 rounded-[2.5rem] border border-white/10 space-y-8">
+                    <li class="flex items-center text-xl list-none">
+                        <span class="w-3 h-3 bg-brand-red rounded-full mr-6 shadow-[0_0_15px_rgba(128,0,0,0.8)]"></span>
+                        前まで着れたドレスが着れない
+                    </li>
+                    <li class="flex items-center text-xl list-none">
+                        <span class="w-3 h-3 bg-brand-red rounded-full mr-6 shadow-[0_0_15px_rgba(128,0,0,0.8)]"></span>
+                        お腹や二の腕が気になって露出できない
+                    </li>
+                    <li class="flex items-center text-xl list-none">
+                        <span class="w-3 h-3 bg-brand-red rounded-full mr-6 shadow-[0_0_15px_rgba(128,0,0,0.8)]"></span>
+                        他の子の方がスタイル良くて負けてる気がする
+                    </li>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Point Section: Instant & Beauty Ingredients -->
+    <section id="points" class="py-24 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <img src="https://via.placeholder.com/240x60?text=Surulim" alt="Surulim Logo" class="mx-auto h-16 brightness-150 mb-6">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-white leading-tight">
+                    出勤前の15分で<br class="md:hidden">圧倒的な即効性
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative rounded-3xl overflow-hidden aspect-video shadow-2xl loading-shimmer" id="ingredient-img-container">
+                    <img id="ingredient-img" src="" alt="美容成分の配合イメージ" class="w-full h-full object-cover opacity-0">
+                </div>
+                <div class="space-y-8">
+                    <div class="benefit-card p-8 rounded-2xl border-l-4 border-brand-gold">
+                        <h3 class="text-2xl font-bold text-brand-gold mb-4 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            圧倒的な即効性
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            施術直後から実感できる驚きの変化。その日の夜の接客から自信を持ってステージ（お店）に立てるよう、即効性に徹底的にこだわりました。
+                        </p>
+                        <div class="mt-4 inline-block bg-brand-gold/20 text-brand-gold px-4 py-1 rounded-full font-bold text-sm">
+                            目安：1回〜3回の施術で、約1週間後から効果を実感
+                        </div>
+                    </div>
+                    <div class="benefit-card p-8 rounded-2xl border-l-4 border-brand-gold">
+                        <h3 class="text-2xl font-bold text-brand-gold mb-4 flex items-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                            厳選された美容成分を凝縮
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed text-lg mb-4">
+                            単に引き締めるだけでなく、最高級の美容成分を独自配合。肌のハリや艶を保ちながら、ドレスが映える極上の美ボディへと導きます。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center text-white bg-white/10 px-3 py-1 rounded-lg">
+                                <span class="text-brand-gold mr-2">✔</span> むくみ改善
+                            </div>
+                            <div class="flex items-center text-white bg-white/10 px-3 py-1 rounded-lg">
+                                <span class="text-brand-gold mr-2">✔</span> 代謝アップ
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cellular Care Section: No Rebound -->
+    <section class="py-24 relative overflow-hidden bg-gray-950 border-b border-white/5">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-5xl mx-auto bg-black/60 backdrop-blur-3xl p-10 md:p-20 rounded-[3rem] border border-white/5 flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 flex flex-col items-center">
+                    <div class="flex items-center space-x-10 mb-10">
+                        <div class="text-center">
+                            <div class="w-36 h-36 bg-yellow-900/20 rounded-full flex flex-wrap p-4 overflow-hidden border-2 border-yellow-700/40">
+                                <div class="w-7 h-7 bg-brand-gold rounded-full m-1.5 animate-pulse opacity-60"></div>
+                                <div class="w-7 h-7 bg-brand-gold rounded-full m-1.5 opacity-40"></div>
+                                <div class="w-7 h-7 bg-brand-gold rounded-full m-1.5 opacity-60"></div>
+                                <div class="w-7 h-7 bg-brand-gold rounded-full m-1.5 animate-pulse opacity-50"></div>
+                            </div>
+                            <p class="mt-4 text-[10px] font-bold text-gray-500 tracking-widest uppercase">BEFORE</p>
+                        </div>
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                        <div class="text-center">
+                            <div class="w-36 h-36 bg-blue-900/20 rounded-full flex flex-wrap p-4 overflow-hidden border-2 border-blue-500/20">
+                                <div class="w-5 h-5 bg-blue-400 rounded-full m-3 opacity-60"></div>
+                                <div class="w-5 h-5 bg-blue-400 rounded-full m-3 opacity-40"></div>
+                            </div>
+                            <p class="mt-4 text-[10px] font-bold text-blue-500 tracking-widest uppercase">AFTER</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-4xl font-bold text-gold-gradient mb-8 leading-tight">医療だから可能にする<br>「リバウンド徹底阻止」</h3>
+                    <p class="text-xl text-gray-300 leading-relaxed mb-6 font-light">
+                        一度失った<span class="text-white font-bold underline decoration-brand-gold decoration-4 underline-offset-8">脂肪細胞そのものを物理的に減らす</span>ため、戻りにくいのが最大の特徴です。忙しい日々でもリバウンドに怯える必要はありません。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats & Trust -->
+    <section class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+                <div>
+                    <p class="text-3xl md:text-5xl font-serif font-bold text-gold-gradient">10年間</p>
+                    <p class="text-sm font-bold mt-2 text-gray-500">無事故の信頼</p>
+                </div>
+                <div>
+                    <p class="text-3xl md:text-5xl font-serif font-bold text-gold-gradient">15万人</p>
+                    <p class="text-sm font-bold mt-2 text-gray-500">圧倒的な症例実績</p>
+                </div>
+                <div>
+                    <p class="text-3xl md:text-5xl font-serif font-bold text-gold-gradient">治験検証</p>
+                    <p class="text-sm font-bold mt-2 text-gray-500">科学的に実証済み</p>
+                </div>
+                <div>
+                    <p class="text-3xl md:text-5xl font-serif font-bold text-gold-gradient">韓国独自開発</p>
+                    <p class="text-sm font-bold mt-2 text-gray-500">最先端美容技術</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle Benefit Section (さいごに配置) -->
+    <section class="py-32 bg-gray-950 relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-serif font-bold text-white mb-20 italic">
+                スルリムをすれば、<br class="md:hidden">人生が劇的に変わる
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+                <div class="benefit-card p-12 rounded-[3rem] text-left">
+                    <div class="w-16 h-16 bg-brand-gold/10 rounded-full flex items-center justify-center mb-8 border border-brand-gold/30">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">見た目の変化で<br>自身の向上</h3>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        鏡を見るのが楽しみに。コンプレックスが消え、内面から溢れ出す自信があなたの表情をより魅力的に輝かせます。
+                    </p>
+                </div>
+
+                <div class="benefit-card p-12 rounded-[3rem] text-left border-brand-gold/40">
+                    <div class="w-16 h-16 bg-brand-gold/20 rounded-full flex items-center justify-center mb-8 border border-brand-gold/50">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">売り上げ、<br>評価が上がる</h3>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        第一印象が勝負の夜の世界。圧倒的な美スタイルを手に入れることで指名が増え、お店でのランキング・評価が上昇します。
+                    </p>
+                </div>
+
+                <div class="benefit-card p-12 rounded-[3rem] text-left">
+                    <div class="w-16 h-16 bg-brand-gold/10 rounded-full flex items-center justify-center mb-8 border border-brand-gold/30">
+                        <svg class="w-10 h-10 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-6">ストレスから<br>解放される</h3>
+                    <p class="text-gray-400 leading-relaxed text-lg">
+                        体型を隠す悩みや、他のキャストとの比較からくる焦りから解放。心に余裕ができ、より自然体で接客を楽しめるようになります。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="booking" class="py-40 bg-black relative">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1514525253344-9914d2e74a6c?auto=format&fit=crop&q=80&w=1200')] bg-fixed bg-cover"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="text-4xl md:text-7xl font-serif font-bold mb-16 italic text-white leading-tight">
+                今、この瞬間から<br>
+                <span class="text-gold-gradient">史上最高のあなた</span>へ
+            </h2>
+            <div class="max-w-4xl mx-auto glass-dark rounded-[4rem] p-16 md:p-24 shadow-2xl">
+                <p class="text-3xl md:text-5xl mb-16 leading-tight font-serif">
+                    今なら特別体験 <span class="text-brand-gold font-bold border-b-4 border-brand-gold px-4 inline-block">?</span> 円
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-10">
+                    <a href="#" class="cta-button bg-brand-red text-white text-2xl font-bold py-7 px-16 rounded-full">今すぐ予約する</a>
+                    <a href="#" class="cta-button border-2 border-brand-gold text-brand-gold text-2xl font-bold py-7 px-16 rounded-full hover:bg-brand-gold hover:text-black">詳細を見る</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-20 pb-10 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-10">
+                <div>
+                    <img src="https://via.placeholder.com/200x60?text=Surulim" alt="Surulim Logo" class="h-10 brightness-200 mb-6 mx-auto md:mx-0">
+                    <p class="text-gray-400 text-sm tracking-widest">Surulim PREMIUM MEDICAL CLINIC</p>
+                </div>
+                <div class="text-[10px] text-gray-600 max-w-xl">
+                    <p>※10年間無事故、症例実績15万人、治験検証データは合算数値です。本施術は自由診療です。効果には個人差があります。副作用のリスクについて事前に医師とのカウンセリングが必要です。未成年の方は保護者の同意が必要です。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Image Scripts -->
+    <script>
+        const apiKey = "";
+        async function generateImages() {
+            const heroWrapper = document.getElementById('hero-image-wrapper');
+            const heroImg = document.getElementById('hero-model-image');
+            const heroPrompt = "A stunning Japanese cabaret hostess with professional hair styling, wearing a luxurious shimmering evening dress, looking confident and smiling slightly, frontal view, studio lighting with gold and purple accents, high-end fashion photography, clear facial features, elegant atmosphere.";
+
+            const ingredientContainer = document.getElementById('ingredient-img-container');
+            const ingredientImg = document.getElementById('ingredient-img');
+            const ingredientPrompt = "Luxury medical beauty aesthetics, golden serum droplets splash, molecular structures of hyaluronic acid and gold particles, cinematic macro photography, elegant black and gold theme, high-end skincare laboratory feel.";
+
+            async function fetchImage(prompt, imgEl, containerEl) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            instances: [{ prompt: prompt }],
+                            parameters: { sampleCount: 1 }
+                        })
+                    });
+                    const result = await response.json();
+                    if (result.predictions?.[0]) {
+                        imgEl.src = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                        imgEl.onload = () => {
+                            imgEl.classList.add('opacity-100');
+                            containerEl.classList.remove('loading-shimmer');
+                        };
+                    }
+                } catch (e) {
+                    console.error("Image generation failed", e);
+                }
+            }
+
+            fetchImage(heroPrompt, heroImg, heroWrapper);
+            fetchImage(ingredientPrompt, ingredientImg, ingredientContainer);
+        }
+        window.addEventListener('load', generateImages);
+    </script>
+
+</body>
+</html>
